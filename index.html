@@ -6,6 +6,12 @@
     <meta name="description" content="Marketing digital para colmados en República Dominicana. Redes sociales, promociones y conexión con tu barrio.">
     <title>Colmado Click | Marketing para colmados</title>
     <link rel="stylesheet" href="css/estilos.css">
+    <script src="js/validar-obligatorio.js" defer></script>
+    <script src="js/validar-correo.js" defer></script>
+    <script src="js/mensajes-formulario.js" defer></script>
+    <script src="js/formulario.js" defer></script>
+    <script src="js/filtrar-servicios.js" defer></script>
+    <script src="js/buscador-servicios.js" defer></script>
 </head>
 <body>
     <header>
@@ -30,8 +36,11 @@
         <section id="servicios">
             <div class="contenedor">
                 <h2>Servicios para crecer contigo</h2>
+                <label for="buscar-servicios">Buscar un servicio</label>
+                <input type="search" id="buscar-servicios" placeholder="Por ejemplo: promociones">
+                <p id="sin-resultados" aria-live="polite" hidden>No encontramos servicios.</p>
                 <div class="columnas">
-                    <div>
+                    <div class="servicio" data-nombre="Presencia digital">
                         <h3>Presencia digital</h3>
                         <ul>
                             <li>Creación de perfiles en redes sociales.</li>
@@ -39,7 +48,7 @@
                             <li>Publicaciones con la voz de tu colmado.</li>
                         </ul>
                     </div>
-                    <div>
+                    <div class="servicio" data-nombre="Promociones">
                         <h3>Promociones</h3>
                         <ul>
                             <li>Diseño de ofertas y combos.</li>
@@ -47,7 +56,7 @@
                             <li>Anuncios dirigidos a tu zona.</li>
                         </ul>
                     </div>
-                    <div>
+                    <div class="servicio" data-nombre="Conexión con tus clientes">
                         <h3>Conexión con tus clientes</h3>
                         <ul>
                             <li>Configuración de WhatsApp Business.</li>
@@ -81,21 +90,30 @@
             <div class="contenedor">
                 <h2>Cuéntanos de tu colmado</h2>
                 <p>El primer paso es conocer tu negocio y lo que quieres lograr.</p>
-                <form aria-describedby="aviso-formulario">
+                <form id="formulario-contacto" method="dialog" novalidate aria-describedby="aviso-formulario">
                     <label for="nombre">Tu nombre</label>
-                    <input id="nombre" name="nombre" autocomplete="name" required>
+                    <input id="nombre" name="nombre" autocomplete="name" required aria-describedby="error-nombre">
+                    <p id="error-nombre" class="error-campo" aria-live="polite"></p>
 
                     <label for="colmado">Nombre del colmado</label>
-                    <input id="colmado" name="colmado" autocomplete="organization" required>
+                    <input id="colmado" name="colmado" autocomplete="organization" required aria-describedby="error-colmado">
+                    <p id="error-colmado" class="error-campo" aria-live="polite"></p>
 
                     <label for="telefono">Teléfono o WhatsApp</label>
-                    <input type="tel" id="telefono" name="telefono" autocomplete="tel" required>
+                    <input type="tel" id="telefono" name="telefono" autocomplete="tel" required aria-describedby="error-telefono">
+                    <p id="error-telefono" class="error-campo" aria-live="polite"></p>
+
+                    <label for="correo">Correo electrónico</label>
+                    <input type="email" id="correo" name="correo" autocomplete="email" required aria-describedby="error-correo">
+                    <p id="error-correo" class="error-campo" aria-live="polite"></p>
 
                     <label for="mensaje">¿Cómo podemos ayudarte?</label>
-                    <textarea id="mensaje" name="mensaje" rows="4" required></textarea>
+                    <textarea id="mensaje" name="mensaje" rows="4" required aria-describedby="error-mensaje"></textarea>
+                    <p id="error-mensaje" class="error-campo" aria-live="polite"></p>
 
-                    <p id="aviso-formulario">Formulario de muestra. El envío todavía no está habilitado.</p>
-                    <button type="submit" disabled>Enviar consulta</button>
+                    <p id="aviso-formulario">Formulario de práctica. Usa datos ficticios; la solicitud no se envía.</p>
+                    <button type="submit">Comprobar solicitud</button>
+                    <p id="confirmacion-formulario" role="status"></p>
                 </form>
             </div>
         </section>
